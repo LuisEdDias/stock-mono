@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: stock-app-main-service
+  mvc:
+    log-request-details: true
+  datasource:
+    url: jdbc:postgresql://${DB_URL}/${DB_NAME}
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  data:
+    jdbc:
+      dialect: postgresql
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp.gmail.com
+      from: StockApp <${EMAIL_USERNAME}>
+
+server:
+  servlet:
+    context-path: /api
+  port: 8081
+  error:
+    include-stacktrace: always
+    include-binding-errors: always
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  jwt:
+    key:
+      private: ${PRIVATE_KEY}
+      public: ${PUBLIC_KEY}
+
+logging:
+  file:
+    name: logs/application.log
+  level:
+    root: INFO
+  logback:
+    rolling policy:
+      max-file-size: 10MB
+      max-history: 5
+
+aws:
+  s3:
+    bucket-name: ${AWS_S3_BUCKET}
+    folder:
+      images: ${AWS_S3_FOLDER_IMG}
+    region: ${AWS_REGION}
+    access-key: ${AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_KEY}
